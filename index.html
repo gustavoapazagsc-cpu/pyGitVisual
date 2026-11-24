@@ -2,58 +2,698 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>pyGitVisual | Mi primera página</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="pyGitVisual - Explorando el desarrollo web, Git y nuevas experiencias digitales.">
+<title>pyGitVisual — Digital Experiences</title>
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f1f5f9;
-            color: #1e293b;
-            text-align: center;
-            padding: 60px 20px;
-        }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 
-        .contenedor {
-            max-width: 650px;
-            margin: auto;
-            background: white;
-            padding: 40px;
-            border-radius: 15px;
-            box-shadow: 0 4px 15px #0002;
-        }
+<style>
+:root {
+  --cream: #f5f2eb;
+  --dark: #20211e;
+  --muted: #77766e;
+  --line: #d9d5ca;
+  --accent: #a35e45;
+}
 
-        h1 {
-            color: #2563eb;
-        }
+* { margin:0; padding:0; box-sizing:border-box; }
 
-        button {
-            background: #2563eb;
-            color: white;
-            padding: 12px 25px;
-            border: none;
-            border-radius: 8px;
-        }
-    </style>
+html { scroll-behavior:smooth; }
+
+body {
+  background:var(--cream);
+  color:var(--dark);
+  font-family:'DM Sans',sans-serif;
+}
+
+a { color:inherit; text-decoration:none; }
+
+img { display:block; width:100%; object-fit:cover; }
+
+.container {
+  width:min(1320px,90%);
+  margin:auto;
+}
+
+/* HEADER */
+
+header {
+  height:88px;
+  display:flex;
+  align-items:center;
+  border-bottom:1px solid var(--line);
+}
+
+.nav {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  width:100%;
+}
+
+.logo {
+  font-family:'Playfair Display',serif;
+  font-size:27px;
+  font-weight:700;
+  letter-spacing:-1px;
+}
+
+.logo span { color:var(--accent); }
+
+.menu {
+  display:flex;
+  gap:35px;
+  align-items:center;
+}
+
+.menu a {
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:1.3px;
+  transition:.3s;
+}
+
+.menu a:hover { color:var(--accent); }
+
+.menu-button {
+  display:none;
+  background:none;
+  border:0;
+  font-size:25px;
+  cursor:pointer;
+}
+
+/* HERO */
+
+.hero {
+  padding:115px 0 85px;
+}
+
+.eyebrow {
+  text-transform:uppercase;
+  letter-spacing:3px;
+  font-size:11px;
+  color:var(--accent);
+  margin-bottom:28px;
+}
+
+.hero h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(65px,10vw,145px);
+  line-height:.94;
+  font-weight:500;
+  letter-spacing:-7px;
+}
+
+.hero h1 em {
+  font-weight:500;
+  color:var(--accent);
+}
+
+.hero-bottom {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  margin-top:65px;
+  gap:30px;
+}
+
+.hero-description {
+  max-width:430px;
+  color:var(--muted);
+  font-size:15px;
+  line-height:1.9;
+}
+
+.discover {
+  display:inline-flex;
+  align-items:center;
+  gap:15px;
+  font-size:11px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  border-bottom:1px solid var(--dark);
+  padding-bottom:12px;
+}
+
+/* HERO IMAGE */
+
+.hero-image {
+  height:560px;
+  overflow:hidden;
+  margin-bottom:130px;
+  position:relative;
+}
+
+.hero-image img {
+  height:100%;
+  transition:transform 1s;
+}
+
+.hero-image:hover img { transform:scale(1.035); }
+
+.image-caption {
+  position:absolute;
+  bottom:25px;
+  left:30px;
+  color:white;
+  font-size:11px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  text-shadow:0 2px 10px #000;
+}
+
+/* SECTION TITLES */
+
+.section-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  border-bottom:1px solid var(--line);
+  padding-bottom:25px;
+  margin-bottom:45px;
+}
+
+.section-heading h2 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(40px,6vw,72px);
+  font-weight:500;
+  letter-spacing:-2px;
+}
+
+.section-heading p {
+  color:var(--muted);
+  font-size:12px;
+}
+
+/* PROJECTS */
+
+.projects { padding-bottom:130px; }
+
+.project-grid {
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:65px 35px;
+}
+
+.project:nth-child(even) { margin-top:100px; }
+
+.project-image {
+  height:430px;
+  overflow:hidden;
+  background:#ddd;
+}
+
+.project-image img {
+  height:100%;
+  transition:transform .8s;
+}
+
+.project:hover .project-image img {
+  transform:scale(1.06);
+}
+
+.project-info {
+  display:flex;
+  justify-content:space-between;
+  padding-top:20px;
+  align-items:start;
+}
+
+.project-info h3 {
+  font-family:'Playfair Display',serif;
+  font-size:27px;
+  font-weight:500;
+}
+
+.project-info p {
+  font-size:11px;
+  color:var(--muted);
+  margin-top:8px;
+}
+
+.project-number {
+  color:var(--accent);
+  font-size:12px;
+}
+
+/* ABOUT */
+
+.about {
+  background:var(--dark);
+  color:var(--cream);
+  padding:120px 0;
+}
+
+.about-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:100px;
+  align-items:center;
+}
+
+.about h2 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(48px,6vw,82px);
+  line-height:1.1;
+  font-weight:500;
+}
+
+.about h2 em { color:#c68d70; }
+
+.about-text {
+  color:#c1beb5;
+  font-size:15px;
+  line-height:2;
+}
+
+.about-text p + p { margin-top:25px; }
+
+.about-label {
+  color:#c68d70;
+  text-transform:uppercase;
+  letter-spacing:3px;
+  font-size:11px;
+  margin-bottom:30px;
+}
+
+/* TECHNOLOGIES */
+
+.technologies {
+  padding:120px 0;
+}
+
+.tech-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  border-top:1px solid var(--line);
+  border-left:1px solid var(--line);
+}
+
+.tech {
+  padding:38px 25px;
+  border-right:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  min-height:170px;
+}
+
+.tech h3 {
+  font-family:'Playfair Display',serif;
+  font-size:25px;
+  margin-bottom:15px;
+  font-weight:500;
+}
+
+.tech p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+}
+
+/* CONTACT */
+
+.contact {
+  padding:120px 0;
+  text-align:center;
+  background:#e9e4d9;
+}
+
+.contact .eyebrow { margin-bottom:25px; }
+
+.contact h2 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(55px,9vw,110px);
+  font-weight:500;
+  line-height:1;
+  letter-spacing:-4px;
+}
+
+.contact h2 em { color:var(--accent); }
+
+.contact p {
+  color:var(--muted);
+  margin:30px auto;
+  max-width:450px;
+  line-height:1.8;
+  font-size:14px;
+}
+
+.contact-button {
+  display:inline-block;
+  padding:17px 30px;
+  background:var(--dark);
+  color:white;
+  font-size:11px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  transition:.3s;
+}
+
+.contact-button:hover {
+  background:var(--accent);
+  transform:translateY(-3px);
+}
+
+/* FOOTER */
+
+footer {
+  background:var(--dark);
+  color:var(--cream);
+  padding:40px 0;
+}
+
+.footer-content {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+}
+
+footer p {
+  font-size:11px;
+  color:#aaa89e;
+}
+
+footer a {
+  font-size:12px;
+}
+
+/* ANIMATIONS */
+
+.reveal {
+  opacity:0;
+  transform:translateY(30px);
+  transition:opacity .8s, transform .8s;
+}
+
+.reveal.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* MOBILE */
+
+@media(max-width:750px) {
+  header { height:72px; }
+
+  .menu-button { display:block; }
+
+  .menu {
+    display:none;
+    position:absolute;
+    top:72px;
+    left:0;
+    width:100%;
+    padding:30px 5%;
+    background:var(--cream);
+    flex-direction:column;
+    align-items:flex-start;
+    z-index:10;
+    border-bottom:1px solid var(--line);
+  }
+
+  .menu.active { display:flex; }
+
+  .hero { padding:85px 0 55px; }
+
+  .hero h1 {
+    letter-spacing:-3px;
+  }
+
+  .hero-bottom {
+    flex-direction:column;
+    align-items:flex-start;
+    margin-top:40px;
+  }
+
+  .hero-image {
+    height:350px;
+    margin-bottom:90px;
+  }
+
+  .section-heading {
+    flex-direction:column;
+    align-items:flex-start;
+    gap:15px;
+  }
+
+  .project-grid {
+    grid-template-columns:1fr;
+    gap:45px;
+  }
+
+  .project:nth-child(even) { margin-top:0; }
+
+  .project-image { height:320px; }
+
+  .about-grid {
+    grid-template-columns:1fr;
+    gap:45px;
+  }
+
+  .tech-grid { grid-template-columns:1fr 1fr; }
+
+  .tech { padding:25px 15px; }
+
+  .contact { padding:90px 0; }
+
+  .footer-content {
+    flex-direction:column;
+    align-items:flex-start;
+  }
+}
+</style>
 </head>
 
 <body>
-    <div class="contenedor">
-        <h1>¡Bienvenido a pyGitVisual!</h1>
 
-        <h2>Mi primera página con GitHub Pages</h2>
+<header>
+  <div class="container nav">
+    <a href="#" class="logo">pyGit<span>Visual.</span></a>
 
-        <p>
-            Este proyecto forma parte del curso
-            Mantenimiento de Sistemas de Información.
-        </p>
+    <button class="menu-button" id="menuButton" aria-label="Abrir menú">☰</button>
 
-        <p>
-            Estoy aprendiendo Git, GitHub, GitKraken y Dart.
-        </p>
+    <nav class="menu" id="menu">
+      <a href="#inicio">Inicio</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#tecnologias">Tecnologías</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
 
-        <button>Mi primer sitio web</button>
+<main>
+
+<section class="container hero" id="inicio">
+  <p class="eyebrow reveal">Creative digital project · 2026</p>
+
+  <h1 class="reveal">
+    Ideas que<br>
+    crean <em>experiencias.</em>
+  </h1>
+
+  <div class="hero-bottom reveal">
+    <p class="hero-description">
+      Bienvenido a pyGitVisual, un espacio donde la tecnología,
+      la creatividad y el desarrollo web se unen para construir
+      experiencias digitales.
+    </p>
+
+    <a href="#proyectos" class="discover">
+      Descubrir proyectos ↗
+    </a>
+  </div>
+</section>
+
+<section class="container hero-image reveal">
+  <img
+    src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=85"
+    alt="Espacio creativo de trabajo">
+  <div class="image-caption">Design · Technology · Creativity</div>
+</section>
+
+<section class="container projects" id="proyectos">
+  <div class="section-heading reveal">
+    <h2>Proyectos<br>seleccionados.</h2>
+    <p>01 — 04 / Portfolio</p>
+  </div>
+
+  <div class="project-grid">
+
+    <article class="project reveal">
+      <div class="project-image">
+        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1100&q=85" alt="Proyecto web">
+      </div>
+      <div class="project-info">
+        <div>
+          <h3>Digital Experience</h3>
+          <p>Diseño web · Experiencia digital</p>
+        </div>
+        <span class="project-number">01</span>
+      </div>
+    </article>
+
+    <article class="project reveal">
+      <div class="project-image">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1100&q=85" alt="Desarrollo de software">
+      </div>
+      <div class="project-info">
+        <div>
+          <h3>Code & Development</h3>
+          <p>Programación · Desarrollo</p>
+        </div>
+        <span class="project-number">02</span>
+      </div>
+    </article>
+
+    <article class="project reveal">
+      <div class="project-image">
+        <img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1100&q=85" alt="Diseño creativo">
+      </div>
+      <div class="project-info">
+        <div>
+          <h3>Creative Studio</h3>
+          <p>Creatividad · Identidad visual</p>
+        </div>
+        <span class="project-number">03</span>
+      </div>
+    </article>
+
+    <article class="project reveal">
+      <div class="project-image">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1100&q=85" alt="Tecnología digital">
+      </div>
+      <div class="project-info">
+        <div>
+          <h3>Future Technology</h3>
+          <p>Innovación · Tecnología</p>
+        </div>
+        <span class="project-number">04</span>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="about" id="nosotros">
+  <div class="container about-grid">
+    <div class="reveal">
+      <p class="about-label">Sobre el proyecto</p>
+      <h2>La tecnología<br>también es<br><em>creatividad.</em></h2>
     </div>
+
+    <div class="about-text reveal">
+      <p>
+        pyGitVisual es un proyecto académico desarrollado
+        como parte del curso Mantenimiento de Sistemas de Información.
+      </p>
+      <p>
+        Nuestro objetivo es explorar herramientas modernas de
+        desarrollo, control de versiones y colaboración,
+        utilizando tecnologías que permiten transformar ideas
+        en soluciones digitales.
+      </p>
+      <p>
+        Aprendemos, experimentamos y construimos nuevas
+        experiencias a través del código.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="container technologies" id="tecnologias">
+  <div class="section-heading reveal">
+    <h2>Herramientas<br>que utilizamos.</h2>
+    <p>Technology / Stack</p>
+  </div>
+
+  <div class="tech-grid reveal">
+    <article class="tech">
+      <h3>Git</h3>
+      <p>Control de versiones y seguimiento de cambios.</p>
+    </article>
+
+    <article class="tech">
+      <h3>GitHub</h3>
+      <p>Repositorios remotos y colaboración en proyectos.</p>
+    </article>
+
+    <article class="tech">
+      <h3>GitKraken</h3>
+      <p>Visualización gráfica del historial y las ramas.</p>
+    </article>
+
+    <article class="tech">
+      <h3>Dart</h3>
+      <p>Lenguaje de programación para desarrollar aplicaciones.</p>
+    </article>
+  </div>
+</section>
+
+<section class="contact" id="contacto">
+  <div class="container reveal">
+    <p class="eyebrow">Let's create something</p>
+    <h2>El futuro<br>comienza <em>aquí.</em></h2>
+    <p>
+      Explora nuestro proceso de aprendizaje y descubre
+      el desarrollo de pyGitVisual.
+    </p>
+
+    <a
+      href="https://github.com/gustavoapazagsc-cpu/pyGitVisual"
+      target="_blank"
+      rel="noopener"
+      class="contact-button">
+      Visitar GitHub ↗
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container footer-content">
+    <a href="#" class="logo">pyGit<span>Visual.</span></a>
+    <p>© 2026 pyGitVisual. Proyecto académico.</p>
+    <a href="#inicio">Volver arriba ↑</a>
+  </div>
+</footer>
+
+<script>
+const menuButton = document.getElementById('menuButton');
+const menu = document.getElementById('menu');
+
+menuButton.addEventListener('click', () => {
+  menu.classList.toggle('active');
+  menuButton.textContent =
+    menu.classList.contains('active') ? '×' : '☰';
+});
+
+document.querySelectorAll('.menu a').forEach(link => {
+  link.addEventListener('click', () => {
+    menu.classList.remove('active');
+    menuButton.textContent = '☰';
+  });
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(element => {
+  observer.observe(element);
+});
+</script>
+
 </body>
 </html>
