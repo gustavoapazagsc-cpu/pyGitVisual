@@ -1,3 +1,13 @@
-title: pyGitVisual
-description: Mi proyecto del curso Mantenimiento de Sistemas de Información
-theme: jekyll-theme-cayman
+title: DÍA DON GUSTAVO
+description: Tienda de abarrotes, productos y ofertas para tu hogar.
+baseurl: "/pyGitVisual"
+url: "https://gustavoapazagsc-cpu.github.io"
+
+markdown: kramdown
+
+theme: null
+
+plugins:
+  - jekyll-feed
+
+permalink: /:title/

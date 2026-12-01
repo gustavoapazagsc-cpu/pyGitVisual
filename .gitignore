@@ -1,1 +1,15 @@
-suma.dart
+
+_site/
+.sass-cache/
+.jekyll-cache/
+.jekyll-metadata
+
+vendor/
+
+Gemfile.lock
+
+.DS_Store
+Thumbs.db
+
+.vscode/
+.idea/

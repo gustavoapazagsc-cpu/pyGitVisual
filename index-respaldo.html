@@ -1,0 +1,463 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DÍA DON GUSTAVO | Tienda de Abarrotes</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --azul: #07519a;
+      --azul-oscuro: #073466;
+      --celeste: #39b9ec;
+      --celeste-claro: #eaf8ff;
+      --blanco: #ffffff;
+      --texto: #18324b;
+      --gris: #f4f8fb;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--texto);
+      background: var(--blanco);
+    }
+
+    header {
+      background: var(--blanco);
+      padding: 18px 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 3px 18px #07346612;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      font-family: 'Poppins', sans-serif;
+      color: var(--azul);
+      font-size: 23px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .logo span { color: var(--celeste); }
+
+    nav {
+      display: flex;
+      gap: 27px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--texto);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    nav a:hover { color: var(--celeste); }
+
+    .hero {
+      min-height: 540px;
+      padding: 75px 8%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 35px;
+      background: linear-gradient(120deg, #073466, #087fc2 65%, #39b9ec);
+      color: white;
+      overflow: hidden;
+    }
+
+    .hero-content { max-width: 560px; }
+
+    .etiqueta {
+      display: inline-block;
+      background: #ffffff25;
+      border: 1px solid #ffffff55;
+      padding: 9px 17px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(42px, 6vw, 68px);
+      line-height: 1.08;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span { color: #9ce6ff; }
+
+    .hero p {
+      font-size: 17px;
+      line-height: 1.7;
+      max-width: 490px;
+      color: #e4f6ff;
+      margin-bottom: 30px;
+    }
+
+    .boton {
+      display: inline-block;
+      background: white;
+      color: var(--azul);
+      padding: 14px 25px;
+      border-radius: 9px;
+      text-decoration: none;
+      font-weight: 800;
+      transition: .3s;
+    }
+
+    .boton:hover {
+      background: var(--celeste);
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    .hero-image {
+      width: 43%;
+      max-width: 490px;
+      height: 340px;
+      object-fit: cover;
+      border-radius: 25px;
+      border: 7px solid #ffffff30;
+      box-shadow: 0 20px 45px #001d3b55;
+    }
+
+    section { padding: 75px 8%; }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+
+    .section-title small {
+      color: var(--celeste);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .section-title h2 {
+      font-family: 'Poppins', sans-serif;
+      color: var(--azul-oscuro);
+      font-size: 34px;
+      margin-top: 8px;
+    }
+
+    .section-title p {
+      color: #718397;
+      margin-top: 10px;
+    }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .category {
+      background: var(--celeste-claro);
+      padding: 30px 15px;
+      text-align: center;
+      border-radius: 16px;
+      transition: .3s;
+      border: 1px solid #d8f0fc;
+    }
+
+    .category:hover {
+      transform: translateY(-7px);
+      background: #d7f2ff;
+    }
+
+    .category .emoji { font-size: 42px; }
+
+    .category h3 {
+      color: var(--azul);
+      margin-top: 13px;
+      font-size: 17px;
+    }
+
+    .products { background: var(--gris); }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .product {
+      background: white;
+      border-radius: 17px;
+      overflow: hidden;
+      box-shadow: 0 7px 25px #0734660c;
+      transition: .3s;
+    }
+
+    .product:hover { transform: translateY(-6px); }
+
+    .product img {
+      width: 100%;
+      height: 215px;
+      object-fit: cover;
+    }
+
+    .product-info { padding: 20px; }
+
+    .product-info small {
+      color: var(--celeste);
+      font-weight: 800;
+    }
+
+    .product-info h3 {
+      color: var(--azul-oscuro);
+      margin: 8px 0;
+    }
+
+    .product-info p {
+      color: #718397;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .offers {
+      background: linear-gradient(110deg, var(--azul-oscuro), var(--azul), var(--celeste));
+      color: white;
+      text-align: center;
+    }
+
+    .offers h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 37px;
+      margin-bottom: 15px;
+    }
+
+    .offers p {
+      color: #e2f5ff;
+      font-size: 17px;
+      margin-bottom: 25px;
+    }
+
+    .about {
+      display: flex;
+      align-items: center;
+      gap: 45px;
+    }
+
+    .about img {
+      width: 45%;
+      height: 320px;
+      object-fit: cover;
+      border-radius: 20px;
+    }
+
+    .about-content { flex: 1; }
+
+    .about-content h2 {
+      color: var(--azul-oscuro);
+      font-family: 'Poppins', sans-serif;
+      font-size: 32px;
+      margin-bottom: 15px;
+    }
+
+    .about-content p {
+      color: #718397;
+      line-height: 1.8;
+      margin-bottom: 15px;
+    }
+
+    .contact {
+      background: var(--celeste-claro);
+      text-align: center;
+    }
+
+    .contact h2 {
+      color: var(--azul-oscuro);
+      font-family: 'Poppins', sans-serif;
+      font-size: 32px;
+      margin-bottom: 15px;
+    }
+
+    .contact p {
+      color: #60788c;
+      margin-bottom: 25px;
+    }
+
+    .contact .boton {
+      background: var(--azul);
+      color: white;
+    }
+
+    footer {
+      background: #05294f;
+      color: white;
+      padding: 30px 8%;
+      text-align: center;
+    }
+
+    footer strong { color: #79d8ff; }
+
+    footer p {
+      color: #c4d9e8;
+      font-size: 13px;
+      margin-top: 9px;
+    }
+
+    @media (max-width: 800px) {
+      header { flex-direction: column; gap: 15px; }
+      nav { gap: 13px; flex-wrap: wrap; justify-content: center; }
+      .hero { flex-direction: column; text-align: center; }
+      .hero-image { width: 100%; }
+      .categories { grid-template-columns: repeat(2, 1fr); }
+      .product-grid { grid-template-columns: repeat(2, 1fr); }
+      .about { flex-direction: column; }
+      .about img { width: 100%; }
+    }
+
+    @media (max-width: 520px) {
+      .product-grid { grid-template-columns: 1fr; }
+      .categories { grid-template-columns: repeat(2, 1fr); }
+      .hero { padding: 55px 6%; }
+      section { padding: 55px 6%; }
+      nav a { font-size: 12px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">DÍA <span>DON GUSTAVO</span></div>
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#categorias">Categorías</a>
+    <a href="#productos">Productos</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="hero-content">
+      <span class="etiqueta">TU TIENDA DE CONFIANZA</span>
+      <h1>¡Todo lo que necesitas en <span>un solo lugar!</span></h1>
+      <p>
+        Bienvenido a DÍA DON GUSTAVO. Encuentra productos de calidad,
+        buenos precios y todo lo que tu hogar necesita, siempre cerca de ti.
+      </p>
+      <a href="#productos" class="boton">Descubrir productos →</a>
+    </div>
+
+    <img class="hero-image"
+      src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=1000"
+      alt="Productos frescos de una tienda de abarrotes">
+  </section>
+
+  <section id="categorias">
+    <div class="section-title">
+      <small>Variedad para tu hogar</small>
+      <h2>Nuestras categorías</h2>
+      <p>Todo lo que buscas para tus compras diarias.</p>
+    </div>
+
+    <div class="categories">
+      <div class="category"><div class="emoji">🥫</div><h3>Abarrotes</h3></div>
+      <div class="category"><div class="emoji">🥤</div><h3>Bebidas</h3></div>
+      <div class="category"><div class="emoji">🥛</div><h3>Lácteos</h3></div>
+      <div class="category"><div class="emoji">🍎</div><h3>Frutas y verduras</h3></div>
+      <div class="category"><div class="emoji">🍚</div><h3>Granos y cereales</h3></div>
+      <div class="category"><div class="emoji">🍪</div><h3>Golosinas</h3></div>
+      <div class="category"><div class="emoji">🧴</div><h3>Limpieza</h3></div>
+      <div class="category"><div class="emoji">🧻</div><h3>Higiene personal</h3></div>
+    </div>
+  </section>
+
+  <section class="products" id="productos">
+    <div class="section-title">
+      <small>Calidad y buenos precios</small>
+      <h2>Productos destacados</h2>
+      <p>Una selección de productos para tus compras.</p>
+    </div>
+
+    <div class="product-grid">
+      <article class="product">
+        <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=800" alt="Arroz">
+        <div class="product-info">
+          <small>ABARROTES</small>
+          <h3>Arroz y cereales</h3>
+          <p>Productos esenciales para preparar tus comidas favoritas.</p>
+        </div>
+      </article>
+
+      <article class="product">
+        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=800" alt="Alimentos">
+        <div class="product-info">
+          <small>ALIMENTACIÓN</small>
+          <h3>Alimentos variados</h3>
+          <p>Ingredientes y productos para cada día.</p>
+        </div>
+      </article>
+
+      <article class="product">
+        <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=800" alt="Frutas y verduras">
+        <div class="product-info">
+          <small>FRESCOS</small>
+          <h3>Frutas y verduras</h3>
+          <p>Variedad de productos para una alimentación equilibrada.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="offers">
+    <h2>¡Siempre tenemos algo para ti!</h2>
+    <p>Visítanos y descubre nuestra variedad de productos y promociones.</p>
+    <a href="#contacto" class="boton">Conócenos</a>
+  </section>
+
+  <section class="about" id="nosotros">
+    <img src="https://images.unsplash.com/photo-1604719312566-8912e9c8a213?w=1000" alt="Estantes de una tienda">
+    <div class="about-content">
+      <h2>Somos DÍA DON GUSTAVO</h2>
+      <p>
+        Somos una tienda de abarrotes dedicada a ofrecer productos
+        para el hogar, con variedad, atención amable y precios accesibles.
+      </p>
+      <p>
+        Nuestro compromiso es acompañarte en tus compras diarias
+        y brindarte una experiencia cercana y confiable.
+      </p>
+    </div>
+  </section>
+
+  <section class="contact" id="contacto">
+    <h2>¡Te esperamos!</h2>
+    <p>Ven a visitarnos y encuentra todo lo que necesitas para tu hogar.</p>
+    <a class="boton" href="https://wa.me/" target="_blank">Contáctanos</a>
+  </section>
+</main>
+
+<footer>
+  <div class="logo" style="color:white">DÍA <span>DON GUSTAVO</span></div>
+  <p>Tu tienda de confianza, siempre cerca de ti.</p>
+  <p>© 2026 DÍA DON GUSTAVO. Todos los derechos reservados.</p>
+</footer>
+
+</body>
+</html>
