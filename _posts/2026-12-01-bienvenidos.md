@@ -1,4 +1,4 @@
-# ---
+---
 
 layout: default
 
@@ -9,8 +9,6 @@ date: 2026-12-01
 permalink: /bienvenidos/
 
 ---
-
-
 
 ¡Bienvenidos a DÍA DON GUSTAVO!
 
