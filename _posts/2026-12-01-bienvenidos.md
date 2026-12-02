@@ -5,21 +5,33 @@ date: 2026-12-01
 permalink: /bienvenidos/
 ---
 
-¡Bienvenidos a DÍA DON GUSTAVO!
+<section class="bienvenida container">
 
-Nos complace presentar nuestra tienda de abarrotes,
+  <h1>¡Bienvenidos a DÍA DON GUSTAVO!</h1>
 
-un espacio donde encontrarás productos para tu hogar.
+  <p class="intro">
+    Nos complace presentar nuestra tienda de abarrotes,
+    un espacio donde encontrarás productos para tu hogar.
+  </p>
 
-## ¿Qué encontrarás en nuestra tienda?
+  <h2>¿Qué encontrarás en nuestra tienda?</h2>
 
-- Productos de primera necesidad.
-- Bebidas y productos lácteos.
-- Frutas y verduras.
-- Golosinas y snacks.
-- Artículos de limpieza.
-- Productos de higiene personal.
+  <ul>
+    <li>Productos de primera necesidad.</li>
+    <li>Bebidas y productos lácteos.</li>
+    <li>Frutas y verduras.</li>
+    <li>Golosinas y snacks.</li>
+    <li>Artículos de limpieza.</li>
+    <li>Productos de higiene personal.</li>
+  </ul>
 
-Nuestro objetivo es brindarte variedad, calidad y una atención amable.
+  <p>
+    Nuestro objetivo es brindarte variedad, calidad
+    y una atención amable.
+  </p>
 
-¡Gracias por confiar en DÍA DON GUSTAVO!
+  <p class="despedida">
+    ¡Gracias por confiar en DÍA DON GUSTAVO!
+  </p>
+
+</section>
